@@ -8,17 +8,14 @@ HECATE é a **Plataforma Institucional de Governança e Controle de Impressão**
 
 KISS e YAGNI orientam a organização por responsabilidade. Estruturas e abstrações só devem surgir quando houver necessidade concreta.
 
-Yii3 é a base atual do backend. A tecnologia do frontend permanece aberta: views nativas podem ser usadas quando forem suficientes, mas um frontend separado consumindo APIs do HECATE também é compatível com a arquitetura. Regras de domínio e integrações não devem depender da tecnologia de apresentação. A direção API-first atende web, agente, integrações e possíveis consumidores futuros, sem impor SPA ou escolher React/Vue. As views atuais continuam compatíveis com essa direção.
+Yii3 é a base atual do backend. Vue 3, Reka UI e Apache ECharts são a stack frontend selecionada. Views Yii3 podem coexistir; API-first não impõe SPA. Regras e integrações permanecem no backend.
 
 Este documento descreve a arquitetura alvo. O estado implementado e suas evidências estão na [EAP](EAP.md#411-estado-da-evolução-arquitetural).
 
 ## 2. Arquitetura de referência
 
 ```text
-Samba AD da OM ----LDAPS----> Keycloak
-       |                         |
-       |                         v
-       +---------------------> HECATE da OM
+Samba AD da OM ----LDAPS----> HECATE da OM
                                  |
                                  +------> SavaPage -> CUPS -> Impressora
                                  |
@@ -31,7 +28,6 @@ Cada instalação HECATE atende uma OM e consulta diretamente as integrações i
 
 - **Samba AD:** usuários, grupos e identidade institucional em leitura; o domínio auxilia a identificação inicial da OM.
 - **Catálogo MB:** fonte autoritativa dos dados institucionais e organizacionais utilizados pelo HECATE.
-- **Keycloak:** autenticação do portal via OIDC/SSO.
 - **HECATE da OM:** políticas, cotas, contratos, aprovações, auditoria, indicadores e operação local; consulta o Catálogo MB.
 - **SavaPage:** retenção, contabilização e controle do fluxo de impressão.
 - **CUPS:** filas físicas e transporte ao equipamento.
@@ -113,7 +109,7 @@ Integrações externas devem ficar atrás de fronteiras claras e expor apenas ca
 
 ### LDAP/AD
 
-Consulta de identidade, grupos e vínculos necessários ao funcionamento do sistema, preferencialmente por LDAPS. No bootstrap, o domínio Samba AD é validado localmente e usado como referência inicial para descoberta da OM.
+Autenticação direta via LDAPS com validação de certificado. Cron executa comando Yii3 Console para sincronizar usuários, grupos e vínculos (departamento, divisão, seção) no PostgreSQL. Avaliar LdapRecord Core em adapter específico. Catálogo MB permanece fonte oficial da estrutura; divergências exigem revisão. Sessões em arquivos PHP, MFA opcional, Yii3 RBAC e escopo contextual; verificar conta ativa e permissões vigentes em cada requisição. Keycloak fora da arquitetura alvo, retirada definitiva após homologação.
 
 ### Catálogo MB
 
@@ -156,7 +152,6 @@ Oracle Linux
   +-- hecate-agent nativo/systemd
   +-- Podman
       +-- HECATE Web
-      +-- Keycloak
 ```
 
 Alta disponibilidade não é requisito inicial. A prioridade é implantação reproduzível, backup/restore e reconstrução rápida.
