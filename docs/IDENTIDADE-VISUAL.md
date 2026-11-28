@@ -24,7 +24,7 @@ Políticas · Papéis · Cotas · Aprovações · Auditoria · Indicadores
         ↓
 Identidade | Controle | Dados
         ↓
-Keycloak/Samba AD | SavaPage/CUPS | PostgreSQL/Podman
+Samba AD/LDAPS | SavaPage/CUPS | PostgreSQL/Podman
 ```
 
 Os três portais continuam como elemento central da linguagem visual:
@@ -323,7 +323,7 @@ A hierarquia visual deve deixar evidente primeiro o que exige decisão ou ação
 
 A tela de login usa `login-background.jpg` como cenário e `logo-horizontal.png` no painel de autenticação. Ambos são resolvidos em runtime por `BrandingAsset`.
 
-O formulário é HTML/Yii3. A interface não deve induzir o usuário a acreditar que o HECATE armazena sua senha de domínio quando o fluxo SSO/OIDC estiver implementado.
+O formulário utiliza Yii3 e autenticação direta LDAPS; o HECATE não armazena senhas institucionais. Vue 3 e Reka UI orientam componentes reutilizáveis; Apache ECharts orienta dashboards. Preservar a identidade visual e assets oficiais.
 
 ## 10. Tipografia e componentes
 
