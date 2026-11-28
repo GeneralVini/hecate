@@ -2,6 +2,8 @@
 
 ## 1. Finalidade
 
+O projeto é mantido por um único desenvolvedor assistido por IA. KISS e YAGNI orientam código explícito, seguro e testável. Não refatorar código funcional apenas para aderir a padrões; verificar consumidores, dependências e testes antes de remover componentes.
+
 Este documento consolida o ambiente de desenvolvimento, o baseline de qualidade e as convenções de documentação de código do HECATE. Ele é a referência prática para desenvolvimento local, hooks Git, CI e revisão técnica.
 
 ## 2. Ambiente local
@@ -133,7 +135,7 @@ Endpoints web são actions/handlers invocáveis em `src/Web`, com dependências 
 
 A tecnologia do frontend não está fechada. Views nativas do Yii3 podem ser usadas quando forem adequadas, mas o backend deve permanecer apto a servir um frontend separado por API sem transportar regras de domínio para a camada de apresentação.
 
-Organizar por responsabilidade/módulo quando isso melhorar coesão. Não criar camadas DDD vazias por convenção.
+Organizar por responsabilidade/módulo quando isso melhorar coesão. Não impor camadas ou interfaces por metodologia. Priorizar recursos nativos de PHP, Yii3 e PostgreSQL; justificar abstrações pelo ganho concreto de manutenção.
 
 ## 4. Baseline de qualidade e segurança
 

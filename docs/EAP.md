@@ -58,6 +58,8 @@ Os IDs abaixo são os mesmos das seções existentes. Datas e commits de execuç
 
 ### 3.1.1. Arquitetura e decisões técnicas
 
+- [ ] Validar a evolução incremental e simplificações justificadas conforme DECISOES.md, preservando PostgreSQL e os controles existentes.
+
 - [ ] Consolidar arquitetura lógica e física.
 - [ ] Consolidar responsabilidades de HECATE, SavaPage, CUPS, Keycloak, PostgreSQL, Samba AD, Catálogo MB, Podman, Nexus e `hecate-agent`.
 - [ ] Definir fluxo de impressão, autenticação, autorização e liberação.
@@ -223,6 +225,8 @@ Os IDs abaixo são os mesmos das seções existentes. Datas e commits de execuç
 
 ### 3.1.15. Cotas P&B e colorida
 
+- [ ] Validar Ledger transacional, lançamentos compensatórios e reconciliação de saldos com testes de concorrência.
+
 - [ ] Implementar saldos separados P&B/colorido.
 - [ ] Implementar `disponível = alocado - consumido - reservado`.
 - [ ] Reservar antes da liberação.
@@ -252,6 +256,8 @@ Permanece aberta a representação de excedente em AVISAR_E_PERMITIR e EXIGIR_AP
 **Critério de conclusão:** consumo contratual apurável e auditável.
 
 ### 3.1.18. Jobs e liberação segura
+
+- [ ] Validar transições de estado, idempotência e recuperação de resultados externos incertos sem duplicar impressão.
 
 - [ ] Sincronizar jobs retidos no SavaPage.
 - [ ] Validar ownership, política, impressora e cota antes da liberação.

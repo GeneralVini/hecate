@@ -34,6 +34,8 @@ A documentação de homologação deve declarar claramente as versões suportada
 
 ## 4. PostgreSQL
 
+Manter PostgreSQL como SGBD de referência, evitando migração e duplicação operacional; observar a matriz de versões homologadas dos componentes e a recomendação do SavaPage para produção.
+
 Pode haver uma única instância por VM, com databases separados:
 
 ```text
@@ -217,6 +219,8 @@ Backup mínimo:
 Segredos devem seguir política específica e não ser colocados em repositório Git.
 
 ## 14. Restore
+
+Validar consistência dos históricos, saldos e operações pendentes após restauração; reconciliar resultados externos incertos antes de retomar liberações.
 
 O procedimento de restore deve conseguir reconstruir a VM em host novo sem depender de configuração manual obscura.
 

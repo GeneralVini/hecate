@@ -1,6 +1,6 @@
 # HECATE
 
-> **Estado vigente — 14/11/2026: HÉCATE e TÊMIS em standby, por orientação expressa do responsável.** Ajustes autorizados nesta etapa limitam-se ao reconhecimento documental de [PEBA](https://github.com/GeneralVini/peba) e [OLIMPO](https://github.com/GeneralVini/olimpo). Os planos locais ficam suspensos; retomada exige orientação expressa. O vínculo não comprova integração implementada ou homologada.
+> **Estado vigente — 14/11/2026: HÉCATE e TÊMIS em standby, por orientação expressa do responsável.** A revisão arquitetural e documental de 28/11/2026 foi autorizada, sem retomada geral dos planos locais. Permanece o reconhecimento documental de [PEBA](https://github.com/GeneralVini/peba) e [OLIMPO](https://github.com/GeneralVini/olimpo). Os planos locais ficam suspensos; retomada exige orientação expressa. O vínculo não comprova integração implementada ou homologada.
 
 Plataforma Institucional de Governança e Controle de Impressão
 
@@ -29,11 +29,11 @@ A [EAP](docs/EAP.md) é a fonte única de acompanhamento da entrega, incluindo e
 
 ## Direção arquitetural
 
-A direção adotada é **Yii3 + monólito modular + DDD pragmático**.
+A direção adotada é **Yii3 + PostgreSQL + monólito modular + KISS + arquitetura evolutiva**.
 
-> **A complexidade deve ser justificada pelo domínio.**
+> **A complexidade deve ser justificada pelo problema real.**
 
-Organizar por responsabilidade, preferir SQL explícito e parametrizado via Yii DB quando apropriado e usar DTOs/read models específicos nas fronteiras que os justifiquem. ActiveRecord não deve funcionar como modelo compartilhado da aplicação.
+Adotar YAGNI e evolução incremental, considerando a manutenção por um único desenvolvedor assistido por IA. Organizar por responsabilidade, preferir SQL explícito e parametrizado via Yii DB quando apropriado e usar DTOs/read models específicos nas fronteiras que os justifiquem. ActiveRecord não deve funcionar como modelo compartilhado da aplicação.
 
 A direção API-first preserva as views atuais. Leitura com escopo autorizado e escrita protegida estão detalhadas na arquitetura; seu acompanhamento está na [EAP](docs/EAP.md#5-incremento-de-leitura-e-integrações-institucionais). Cada OM opera sua própria instalação HECATE.
 

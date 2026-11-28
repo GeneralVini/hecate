@@ -98,6 +98,8 @@ Toda ação sensível deve registrar:
 
 ## 9. Banco de dados
 
+Separar privilégios de execução e migrations. Proteger movimentações do Ledger contra alteração e exclusão pelas operações normais; correções devem ser compensatórias. Usar constraints, transações e locks adequados para preservar integridade e concorrência.
+
 Usar databases separados:
 
 ```text

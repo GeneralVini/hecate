@@ -18,15 +18,15 @@ Este documento consolida as decisões já fechadas para o HECATE e substitui a n
 
 **Consequência:** Yii3 é ferramenta da aplicação, não o modelo arquitetural do domínio. A tecnologia do frontend permanece aberta; views nativas podem ser usadas quando adequadas, mas um frontend separado por API também é compatível com a arquitetura.
 
-## 3. Monólito modular e DDD pragmático
+## 3. Monólito modular e arquitetura evolutiva
 
-**Decisão:** utilizar monólito modular com DDD pragmático.
+**Decisão:** adotar KISS e YAGNI, substituindo a orientação anterior de DDD pragmático. DDD, arquitetura hexagonal e Clean Architecture não são metodologias obrigatórias.
 
-**Motivo:** o domínio exige limites claros entre responsabilidades, mas não justifica microserviços ou uma estrutura acadêmica antecipada.
+**Motivo:** reduzir o custo total de manutenção por um único desenvolvedor assistido por IA, sem sacrificar segurança, integridade ou histórico.
 
-**Consequência:** módulos e abstrações surgem somente quando regras, integrações ou acoplamentos concretos os justificarem.
+**Consequência:** privilegiar PHP, Yii3 e PostgreSQL; postergar decisões reversíveis e avaliar cedo aquelas que possam causar perda de dados ou migração onerosa. Event Sourcing, Outbox e mensageria são seletivos, mediante necessidade demonstrada.
 
-> **A complexidade deve ser justificada pelo domínio.**
+> **A complexidade deve ser justificada pelo problema real.**
 
 ## 4. Boundaries
 
@@ -44,7 +44,7 @@ Este documento consolida as decisões já fechadas para o HECATE e substitui a n
 
 **Motivo:** um modelo persistente global tende a misturar responsabilidades de persistência, apresentação, integração e domínio.
 
-**Consequência:** uso pontual fica restrito à infraestrutura e deve ser justificado.
+**Consequência:** uso localizado é permitido quando simplificar a operação sem criar um modelo global.
 
 ## 6. Persistência e DTOs
 
@@ -96,6 +96,8 @@ Cliente -> SavaPage -> retenção -> HECATE valida -> liberação -> CUPS -> imp
 - endereço IP não substitui identidade ou lotação.
 
 ## 11. Liberação e cotas
+
+Adotar Ledger transacional para cotas e contabilização, máquinas de estados e idempotência nos fluxos críticos. PostgreSQL permanece como SGBD de referência, inclusive pela recomendação do SavaPage para produção.
 
 - toda impressão passa por liberação deliberada;
 - o PIN pertence ao HECATE;
@@ -187,7 +189,7 @@ Decisões aceitas em chat devem ser incorporadas à fonte canônica corresponden
 
 **Motivo:** projeções de governança e contratos exigem agregações eficientes e isolamento de dados, enquanto operações de negócio exigem invariantes, persistência e auditoria confiáveis.
 
-**Consequência:** não exigir entidades/ActiveRecord/repository para apresentação nem introduzir CQRS formal ou infraestrutura adicional. A direção API-first preserva as views atuais e a escolha aberta de frontend. Fluxos em [ARQUITETURA.md](ARQUITETURA.md#61-caminhos-de-escrita-e-leitura); perfis e escopos em [SEGURANCA.md](SEGURANCA.md#6-autorização).
+**Consequência:** não exigir entidades/ActiveRecord/repository para apresentação adotando CQRS simplificado quando pertinente, sem exigir buses ou bancos separados. A direção API-first preserva as views atuais e a escolha aberta de frontend. Fluxos em [ARQUITETURA.md](ARQUITETURA.md#61-caminhos-de-escrita-e-leitura); perfis e escopos em [SEGURANCA.md](SEGURANCA.md#6-autorização).
 
 ## 21. Instalação independente por OM
 

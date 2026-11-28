@@ -2,11 +2,11 @@
 
 ## 1. Direção
 
-HECATE é a **Plataforma Institucional de Governança e Controle de Impressão**. A aplicação segue **Yii3 + monólito modular + DDD pragmático**.
+HECATE é a **Plataforma Institucional de Governança e Controle de Impressão**. A aplicação segue **Yii3 + PostgreSQL + monólito modular + KISS + arquitetura evolutiva**.
 
-> **A complexidade deve ser justificada pelo domínio.**
+> **A complexidade deve ser justificada pelo problema real.**
 
-O domínio real define os boundaries. Estruturas e abstrações só devem surgir quando houver necessidade concreta.
+KISS e YAGNI orientam a organização por responsabilidade. Estruturas e abstrações só devem surgir quando houver necessidade concreta.
 
 Yii3 é a base atual do backend. A tecnologia do frontend permanece aberta: views nativas podem ser usadas quando forem suficientes, mas um frontend separado consumindo APIs do HECATE também é compatível com a arquitetura. Regras de domínio e integrações não devem depender da tecnologia de apresentação. A direção API-first atende web, agente, integrações e possíveis consumidores futuros, sem impor SPA ou escolher React/Vue. As views atuais continuam compatíveis com essa direção.
 
@@ -76,7 +76,7 @@ Exemplos de dados próprios do HECATE incluem impressoras, locais físicos de im
 
 PostgreSQL é a persistência de referência. No HECATE, preferir SQL explícito e parametrizado via Yii DB quando isso tornar a intenção mais clara.
 
-ActiveRecord pode ser utilizado pontualmente na infraestrutura, mas não deve ser o modelo compartilhado da aplicação.
+ActiveRecord pode ser utilizado de forma localizada, mas não deve ser o modelo compartilhado da aplicação.
 
 Duplicação localizada entre boundaries pode ser preferível ao compartilhamento de um modelo universal.
 
@@ -87,13 +87,15 @@ WRITE: Request -> Use Case -> Authorization / Policies -> Business Rules -> Pers
 READ:  Request -> Read Authorization / Scope -> Query específica -> SQL otimizado -> DTO / Read Model
 ```
 
-A separação é conceitual: não exige CQRS formal, command/query bus, event sourcing, broker ou bancos separados. A escrita concentra regras e invariantes no caso de uso. Persistência e auditoria de alterações críticas devem ser atômicas; a ordem do desenho não significa auditar somente depois de um commit independente. Chamadas externas ficam fora da transação local, com estados e reconciliação para resultados incertos.
+Adotar CQRS simplificado quando pertinente, no mesmo PostgreSQL, sem exigir command/query bus, Event Sourcing ou broker. A escrita concentra regras e invariantes no caso de uso. Persistência e auditoria de alterações críticas devem ser atômicas; a ordem do desenho não significa auditar somente depois de um commit independente. Chamadas externas ficam fora da transação local, com estados e reconciliação para resultados incertos.
 
 No caminho de leitura, dashboards, grids, relatórios, indicadores, governança e acompanhamento contratual usam componentes de consulta identificáveis. PostgreSQL executa joins, filtros, agregações, ordenações e cálculos relacionais; SQL parametrizado não fica em handlers ou templates. Entidades, ActiveRecord e repositories não são necessários apenas para produzir essas projeções.
 
 Componentes como `ContractUsageQuery` ou `GovernanceSummaryQuery` são exemplos conceituais, não classes obrigatórias. A consulta recebe escopo previamente autorizado e aplica a restrição no SQL, antes de agregar ou paginar. Permissão de leitura e alcance dos dados são controles distintos, definidos em [SEGURANCA.md](SEGURANCA.md#6-autorização).
 
 ## 7. Cotas e contratos
+
+O Ledger registra movimentações de cotas e contabilização, com correções compensatórias e vínculo ao job. Estado local, movimentação e auditoria crítica devem ser atômicos. Máquinas de estados e chaves de idempotência protegem transições e reprocessamentos. Entrega externa durável, inclusive Outbox quando necessário, exige reconciliação antes de repetir operações de resultado incerto.
 
 P&B e colorida são independentes.
 
