@@ -133,7 +133,7 @@ yii
 
 Endpoints web são actions/handlers invocáveis em `src/Web`, com dependências fornecidas por DI. Não usar convenções Yii2 como referência arquitetural para código novo.
 
-A tecnologia do frontend não está fechada. Views nativas do Yii3 podem ser usadas quando forem adequadas, mas o backend deve permanecer apto a servir um frontend separado por API sem transportar regras de domínio para a camada de apresentação.
+Frontend selecionado: Vue 3, Reka UI e Apache ECharts, com assets compilados localmente, sem CDN. Views Yii3 podem coexistir; API-first não impõe SPA.
 
 Organizar por responsabilidade/módulo quando isso melhorar coesão. Não impor camadas ou interfaces por metodologia. Priorizar recursos nativos de PHP, Yii3 e PostgreSQL; justificar abstrações pelo ganho concreto de manutenção.
 
@@ -319,7 +319,7 @@ O caso seguro de bootstrap baseado em `dirname(__DIR__)` deve permanecer coberto
 
 Reutilizar layouts, componentes, templates, alerts, grids, badges, cards, filtros e assets compartilhados quando houver duplicação real ou regra institucional de UX.
 
-Se o frontend permanecer em Yii3, evitar por padrão CSS e JavaScript específicos por página. Se houver frontend separado, aplicar os mesmos princípios de reutilização e separação de responsabilidades na stack escolhida.
+Evitar CSS e JavaScript específicos por página; reutilizar componentes Vue, Reka UI e gráficos ECharts. Avaliar Vite, Sass, Bootstrap Grid e vue-echarts conforme necessidade e referência OLIMPO.
 
 ### 9.1. Padrão institucional para telas CRUD
 
@@ -446,3 +446,5 @@ Antes de considerar uma alteração tecnicamente apta:
 - controles de segurança pertinentes devem ter sido considerados;
 - assets institucionais não devem conter URLs de deployment hardcoded;
 - o CI deve permanecer verde.
+
+A integração de identidade utiliza autenticação LDAPS, adapter específico (LdapRecord Core candidato), Yii3 Console via cron, Yii3 RBAC e sessões PHP nativas. Testar sincronização parcial, revogação, escopo, MFA opcional e correspondência com SavaPage. Não introduzir Redis ou JWT.
