@@ -32,7 +32,7 @@ Os IDs abaixo são os mesmos das seções existentes. Datas e commits de execuç
 | 3.1.5 | não registrado | não registrado | não registrado | [Banco de dados HECATE](#315-banco-de-dados-hecate) | Pendente de aceite integral; itens parciais no checklist |
 | 3.1.6 | não registrado | não registrado | não registrado | [Samba AD / LDAP](#316-samba-ad--ldap) | Pendente de aceite integral; itens parciais no checklist |
 | 3.1.7 | não registrado | não registrado | não registrado | [Catálogo MB](#317-catálogo-mb) | Pendente de aceite integral; itens parciais no checklist |
-| 3.1.8 | não registrado | não registrado | não registrado | [Keycloak e autenticação](#318-keycloak-e-autenticação) | Pendente de aceite integral; itens parciais no checklist |
+| 3.1.8 | não registrado | não registrado | não registrado | [Identidade e autenticação](#318-identidade-e-autenticação) | Pendente de aceite integral; itens parciais no checklist |
 | 3.1.9 | não registrado | não registrado | não registrado | [SavaPage](#319-savapage) | Pendente de aceite integral; itens parciais no checklist |
 | 3.1.10 | não registrado | não registrado | não registrado | [CUPS](#3110-cups) | Pendente de aceite integral; itens parciais no checklist |
 | 3.1.11 | não registrado | não registrado | não registrado | [HECATE Agent](#3111-hecate-agent) | Pendente de aceite integral; itens parciais no checklist |
@@ -61,16 +61,18 @@ Os IDs abaixo são os mesmos das seções existentes. Datas e commits de execuç
 - [ ] Validar a evolução incremental e simplificações justificadas conforme DECISOES.md, preservando PostgreSQL e os controles existentes.
 
 - [ ] Consolidar arquitetura lógica e física.
-- [ ] Consolidar responsabilidades de HECATE, SavaPage, CUPS, Keycloak, PostgreSQL, Samba AD, Catálogo MB, Podman, Nexus e `hecate-agent`.
+- [ ] Consolidar responsabilidades de HECATE, SavaPage, CUPS, PostgreSQL, Samba AD, Catálogo MB, Podman, Nexus e `hecate-agent`.
 - [ ] Definir fluxo de impressão, autenticação, autorização e liberação.
 - [ ] Definir política de retenção de conteúdo e metadados.
 - [ ] Definir padrão de implantação por OM.
-- [ ] Definir matriz Oracle Linux/PHP/Yii3/PostgreSQL/SavaPage/Keycloak.
+- [ ] Definir matriz Oracle Linux/PHP/Yii3/PostgreSQL/SavaPage.
 - [ ] Manter decisões em `docs/DECISOES.md`.
 
 **Critério de conclusão:** arquitetura documentada, coerente e sem dependência de mecanismos não homologados.
 
 ### 3.1.2. Identidade visual e experiência do usuário
+
+- [ ] Homologar Vue 3, Reka UI e Apache ECharts com assets locais.
 
 - [ ] Aplicar identidade HECATE sem nomenclaturas legadas.
 - [ ] Aplicar logos, símbolo e favicons.
@@ -94,8 +96,8 @@ Os IDs abaixo são os mesmos das seções existentes. Datas e commits de execuç
 - [x] Implementar dashboard inicial.
 - [x] Implementar cadastro e listagem inicial de impressoras.
 - [x] Manter CSRF ativo nas operações web mutáveis.
-- [ ] Implementar autenticação Keycloak/OIDC.
-- [ ] Implementar autorização por perfil.
+- [ ] Implementar autenticação direta Samba AD via LDAPS.
+- [ ] Implementar Yii3 RBAC e autorização contextual.
 - [ ] Consolidar componentes visuais reutilizáveis em `src/Web/Shared` e assets compartilhados.
 - [ ] Implementar paginação, filtros e pesquisa conforme os módulos crescerem.
 
@@ -157,14 +159,14 @@ Os IDs abaixo são os mesmos das seções existentes. Datas e commits de execuç
 
 **Critério de conclusão:** lotação funcional determinada de forma auditável.
 
-### 3.1.8. Keycloak e autenticação
+### 3.1.8. Identidade e autenticação
 
-- [ ] Implantar Keycloak em Podman.
-- [ ] Configurar database próprio.
-- [ ] Federar com LDAP/AD em leitura.
-- [ ] Configurar realm, client OIDC e roles.
+- [ ] Homologar adapter LDAP (LdapRecord Core candidato), autenticação direta e sincronização por cron/Yii3 Console.
+- [ ] Validar usuários, grupos, hierarquia, revogação e falhas parciais.
+- [ ] Validar Yii3 RBAC, escopo e sessões em arquivos PHP.
+- [ ] Retirar Keycloak definitivamente somente após homologação.
 - [ ] Implementar login, logout e renovação/expiração de sessão.
-- [ ] Preparar MFA futuro.
+- [ ] Implementar e validar MFA opcional com biblioteca consolidada.
 
 **Critério de conclusão:** autenticação institucional integrada e administrável.
 
@@ -269,7 +271,7 @@ Permanece aberta a representação de excedente em AVISAR_E_PERMITIR e EXIGIR_AP
 
 ### 3.1.19. Monitoramento, diagnóstico e suprimentos
 
-- [ ] Monitorar HECATE, PostgreSQL, Keycloak, SavaPage, CUPS e Agent.
+- [ ] Monitorar HECATE, PostgreSQL, SavaPage, CUPS e Agent.
 - [ ] Coletar telemetria de impressoras sem bloquear o fluxo principal.
 - [ ] Exibir status operacional e suprimentos.
 - [ ] Implementar diagnóstico acionável para suporte local.
@@ -417,6 +419,8 @@ Em falha, cancelamento ou expiração confirmados sem consumo, a reserva deve se
 
 ## 4.4. Critérios de aceite do MVP
 
+- [ ] Validar LDAPS, sincronização cron, revogação, escopo, sessões PHP, MFA opcional e identidade do proprietário do job.
+
 - [ ] Base Yii3 executável e reproduzível.
 - [ ] Migration PostgreSQL validada.
 - [ ] Identidade institucional consumida sem escrita no AD.
@@ -438,7 +442,7 @@ Em falha, cancelamento ou expiração confirmados sem consumo, a reserva deve se
 - OCR de páginas EWS;
 - browser headless para telemetria;
 - aplicativo móvel nativo;
-- MFA obrigatório na primeira POC;
+- MFA obrigatório;
 - automação de alterações no Samba AD.
 
 # 5. Incremento de leitura e integrações institucionais
