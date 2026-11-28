@@ -16,7 +16,7 @@ Políticas · Papéis · Cotas · Aprovações · Auditoria · Indicadores
         ↓
 Identidade | Controle | Dados
         ↓
-Keycloak/Samba AD | SavaPage/CUPS | PostgreSQL/Podman
+Samba AD/LDAPS | SavaPage/CUPS | PostgreSQL/Podman
 ```
 
 ## Estado atual
@@ -42,10 +42,7 @@ As decisões e seus motivos estão em [DECISOES.md](docs/DECISOES.md). A arquite
 ## Arquitetura de referência
 
 ```text
-Samba AD da OM ----LDAPS----> Keycloak
-       |                         |
-       |                         v
-       +---------------------> HECATE <------ Catálogo MB
+Samba AD da OM ----LDAPS----> HECATE <------ Catálogo MB
                                  |
                                  v
 Cliente ---------------------> SavaPage
@@ -61,7 +58,6 @@ Responsabilidades principais:
 
 - **Samba AD:** identidade institucional;
 - **Catálogo MB:** atributos funcionais e organizacionais;
-- **Keycloak:** SSO/OIDC;
 - **HECATE:** governança, políticas, cotas, contratos, aprovações e auditoria;
 - **SavaPage:** retenção, contabilização e controle do fluxo de impressão;
 - **CUPS:** filas físicas e transporte ao equipamento;
@@ -73,7 +69,7 @@ Responsabilidades principais:
 
 A `main` utiliza o template oficial **Yii3 Web Application** (`yiisoft/app`) como referência estrutural do backend, com HTTP PSR-7/PSR-17, middleware PSR-15, DI e roteamento explícito.
 
-A tecnologia do frontend permanece uma decisão aberta. O HECATE pode usar views nativas do Yii3 onde forem suficientes ou evoluir para frontend separado consumindo APIs do backend. A arquitetura não deve acoplar regras de domínio à camada de apresentação.
+Frontend selecionado: Vue 3, Reka UI e Apache ECharts. Views Yii3 podem coexistir, sem impor SPA. Autenticação direta LDAPS, sincronização por cron/Yii3 Console, Yii3 RBAC contextual, sessões em arquivos PHP e MFA opcional. Keycloak fora da arquitetura alvo, retirada definitiva após homologação. GLPI, MariaDB e Redis não integram a solução; ÉGIDE e OLIMPO são referências sem dependência de execução.
 
 Estrutura principal atual:
 
@@ -142,7 +138,6 @@ Host nativo:
 
 Podman:
   HECATE Web
-  Keycloak
 ```
 
 Objetivo de instalação:
