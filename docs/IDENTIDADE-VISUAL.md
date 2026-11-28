@@ -70,7 +70,7 @@ Evitar:
 
 ## 4. Paleta
 
-**Revisão documental de 28/11/2026:** direção aprovada pelo proponente para planejamento; implementação, validação técnica e homologação pendentes. O standby geral permanece; não autoriza alteração de código nem retomada operacional. A documentação reconciliada e aprovada é condição anterior à execução.
+**Planejamento de 28/11/2026:** implementação e homologação pendentes; observar [estado vigente e autorização](../README.md).
 
 A paleta alvo preserva a identidade azul-marinho/dourado com fundo neutro para uso prolongado. ÉGIDE é referência cromática, não dependência tecnológica. O dourado de seção é o efetivo `--egide-theme-section-heading` escuro ([paleta ÉGIDE](https://github.com/GeneralVini/egide/blob/main/resources/palettes/egide.scss)); não usar #D9AE5D como referência dos headers.
 
@@ -89,7 +89,7 @@ A paleta alvo preserva a identidade azul-marinho/dourado com fundo neutro para u
 | Divisórias decorativas | `#465D74` |
 | Bordas funcionais de campos | `#7893AC` |
 
-Estados independentes da marca: sucesso #54D195, alerta #F0C96A, erro #FF8B98, informação/links #81CFFF. Cor acompanhada de texto/ícone; contraste WCAG 2.2 AA a validar em todos os estados reais, inclusive foco, hover, desabilitado, portais e fundos com arte. Botão primário candidato em ouro institucional com texto escuro, sujeito a teste. O pacote OLIMPO fornece contratos semânticos --ol-*; a paleta fica exclusivamente no tema HECATE, incluindo Reka Portals.
+Estados independentes da marca: sucesso #54D195, alerta #F0C96A, erro #FF8B98, informação/links #81CFFF. Cor acompanhada de texto/ícone; contraste WCAG 2.2 AA a validar nos estados reais aplicáveis, inclusive foco, hover, portais e fundos com arte; estados desabilitados devem continuar distinguíveis. Combinar automação e revisão manual de teclado, foco, zoom/reflow, legibilidade, mensagens e interpretação dos gráficos. Botão primário candidato em ouro institucional com texto escuro, sujeito a teste. O pacote OLIMPO fornece contratos semânticos --ol-*; a paleta fica exclusivamente no tema HECATE, incluindo Reka Portals.
 
 ## 5. Assets oficiais
 
@@ -102,7 +102,7 @@ public/branding/               -> arquivos otimizados servidos pelo navegador
 
 Assets publicados (inventário atual; nenhuma substituição nesta revisão):
 
-Referência canônica do símbolo: [OLIMPO — public/images/projects/hecate.png na branch feature/olimpo-territorial](https://github.com/GeneralVini/olimpo/blob/feature/olimpo-territorial/public/images/projects/hecate.png). Comparar com o master HECATE antes de gerar logos/favicons; preservar imagem original, sem redesenho ou ampliação artificial. Preservar avatar até revisão específica.
+Referência canônica do símbolo: [OLIMPO — public/images/projects/hecate.png](https://github.com/GeneralVini/olimpo/blob/8f8198b0a4ef6b0c82d6facd6d9de8b9910df24b/public/images/projects/hecate.png), verificado em leitura em 28/11/2026 no commit `8f8198b0a4ef6b0c82d6facd6d9de8b9910df24b` (branch feature/olimpo-territorial), blob Git SHA `9e7d8513c08f267606fda1f924f5c2d679d3f3d4`. Esta é a proveniência do PNG de referência, não prova equivalência de masters/derivados nem autorização de substituição. Comparar com o master HECATE antes de gerar logos/favicons; preservar imagem original, sem redesenho ou ampliação artificial. Preservar avatar até revisão específica.
 
 - `logo-horizontal.png`
 - `logo-vertical.png`
@@ -227,7 +227,7 @@ Arte institucional 16:9 para README, apresentações e onboarding; Hécate, port
 
 ## 7. Layout da aplicação
 
-O HECATE propõe o **AdminShell compartilhado do OLIMPO** (DEC-051/053/064), com topbar, menubar, main e footbar; identidade própria e autorização no backend. O pacote @olimpo/ui-vue e sua distribuição Nexus estão pendentes de implementação e validação. A sidebar recolhível mantém símbolo e navegação agrupada por domínio, com estado selecionado, teclado e aria-current.
+O HECATE propõe o **AdminShell compartilhado do OLIMPO** (DEC-051/053/064), com topbar, menubar, main e footbar; identidade própria e autorização no backend. O pacote @olimpo/ui-vue permanece candidato; sua integração e distribuição no escopo HECATE estão pendentes (ver IMPLANTACAO.md). A sidebar recolhível mantém símbolo e navegação agrupada por domínio, com estado selecionado, teclado e aria-current.
 
 Estrutura de referência:
 
@@ -349,7 +349,7 @@ O formulário utiliza Yii3 e autenticação direta LDAPS; o HECATE não armazena
 - bordas e realces dourados discretos;
 - animações somente quando ajudarem a indicar estado.
 
-Navegação por domínio, breadcrumb em páginas internas, filtros persistidos ao voltar à listagem, paginação e ordenação no servidor, validação junto ao campo, feedback de estado e confirmações Reka UI. Priorizar desktop e adaptar a tablet/celular; WCAG 2.2 AA, zoom, teclado, foco e responsividade a validar por Playwright. Catálogo /preview/ui apenas desenvolvimento, dados sintéticos. Componentes compartilhados evoluem sob demanda; Figma e Storybook fora do fluxo obrigatório.
+Navegação por domínio, breadcrumb em páginas internas, filtros persistidos ao voltar à listagem, paginação e ordenação no servidor, validação junto ao campo, feedback de estado e confirmações Reka UI. Priorizar desktop e adaptar a tablet/celular; WCAG 2.2 AA, zoom, teclado, foco e responsividade a validar por Playwright e revisão manual conforme DESENVOLVIMENTO.md. Catálogo /preview/ui apenas desenvolvimento, dados sintéticos. Componentes compartilhados evoluem sob demanda; Figma e Storybook fora do fluxo obrigatório.
 
 ## 11. Status e semântica visual
 

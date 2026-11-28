@@ -319,7 +319,7 @@ O caso seguro de bootstrap baseado em `dirname(__DIR__)` deve permanecer coberto
 
 Reutilizar layouts, componentes, templates, alerts, grids, badges, cards, filtros e assets compartilhados quando houver duplicação real ou regra institucional de UX.
 
-Evitar CSS e JavaScript específicos por página; reutilizar componentes Vue, Reka UI e gráficos ECharts. Avaliar Vite, Sass, Bootstrap Grid e vue-echarts conforme necessidade e referência OLIMPO.
+Evitar CSS e JavaScript específicos por página; reutilizar componentes Vue, Reka UI e gráficos Apache ECharts. Direção selecionada, implementação pendente: Vite, Sass próprio, Bootstrap 5.3.8 Grid CSS pré-compilado (sem JavaScript Bootstrap/Reboot) e @lucide/vue, conforme DEC-064. O wrapper vue-echarts é opcional, a avaliar somente por necessidade. Consumo de @olimpo/ui-vue condicionado à disponibilidade de artefato versionado validado e autorização.
 
 ### 9.1. Padrão institucional para telas CRUD
 
@@ -327,19 +327,19 @@ Telas administrativas de CRUD devem, por padrão, seguir o mesmo comportamento j
 
 O padrão é:
 
-- breadcrumb dinâmico com `HECATE / seção / recurso`, sem repetir título grande dentro da área de conteúdo;
+- breadcrumb dinâmico com `HECATE / seção / recurso`, com heading semântico acessível, evitando duplicação visual desnecessária;
 - grid zebrado e compacto;
-- paginação server-side de 10 registros por página;
+- paginação server-side de 10 registros por página como padrão inicial; avaliar tamanhos alternativos por necessidade operacional e limites no servidor;
 - total e faixa de registros exibidos no rodapé;
-- filtros acima do cabeçalho, com busca textual automática a partir de 3 caracteres e debounce;
+- filtros acima do cabeçalho, com busca textual automática a partir de 3 caracteres, debounce, limites no servidor e preservação de filtros ao voltar à listagem;
 - filtros booleanos/select aplicados imediatamente;
 - ordenação server-side por clique no cabeçalho, alternando `ASC` e `DESC` e preservando filtros;
 - estados booleanos apresentados com badge visual, não como texto cru `Sim/Não`;
-- ações representadas por ícones coerentes com Bootstrap (`primary`, `secondary`, `warning`, `danger`);
-- cadastro aberto em modal;
-- edição utilizando o mesmo modal, populado com os dados do registro;
+- ações com ícones Lucide, nomes acessíveis e texto explícito nas ações críticas; variantes semânticas do tema, sem depender apenas de cor;
+- cadastro simples em modal Reka UI; formulário complexo ou fluxo longo em página própria quando favorecer contexto e recuperação;
+- edição reutiliza o formulário de cadastro quando adequado, com os dados autorizados do registro; escolher modal ou página conforme complexidade;
 - exclusão lógica quando o domínio exigir preservação histórica;
-- mensagens pós-operação em toast flutuante discreto, temporário e sem deslocar o layout;
+- mensagens de sucesso em toast discreto com anúncio acessível; erros importantes permanecem visíveis até resolução ou dispensa consciente, associados aos campos quando aplicável;
 - operações bem-sucedidas usando POST/Redirect/GET para evitar reenvio acidental;
 - CSS e JavaScript compartilhados em assets reutilizáveis; não criar um arquivo por página quando o comportamento puder ser comum.
 
@@ -451,4 +451,4 @@ A integração de identidade utiliza autenticação LDAPS, adapter específico (
 
 ## 14. UI compartilhada — fluxo futuro
 
-**Revisão documental de 28/11/2026:** direção aprovada pelo proponente para planejamento; implementação, validação técnica e homologação pendentes. O standby geral permanece; não autoriza alteração de código nem retomada operacional. A documentação reconciliada e aprovada é condição anterior à execução. Consumir versão exata de @olimpo/ui-vue após validar release e Nexus, com lockfile e npm ci; não copiar componentes nem importar a aplicação PHP OLIMPO. Vue 3 Composition API/JS/JSDoc, Reka UI, Bootstrap Grid CSS pré-compilado 5.3.8, Sass próprio e @lucide/vue, ECharts apenas nos dashboards necessários. Tema local --ol-* e Reka Portals, BrandingAsset para URLs; sem CSS/JS por página salvo justificativa. Figma e Storybook não obrigatórios; catálogo /preview/ui somente em desenvolvimento, dados sintéticos, inacessível em produção. Componentes candidatos PageHeader, KpiCard, FieldError, MessageBox, FilterBar, DataTable, Pagination, EmptyState, ConfirmDialog, StatusBadge e ChartContainer somente quando demandados; reutilizar a origem OLIMPO quando compartilháveis. Testar fluxo teclado, foco, ARIA, contraste WCAG 2.2 AA, responsividade, estados vazio/loading/erro/sucesso, navegação por perfil, filtros e paginação no servidor; Playwright com capturas como evidência e regressão. Preservar QA Composer/Lefthook vigente. A aprovação documental precede qualquer código; critérios pendentes na EAP.
+**Planejamento de 28/11/2026:** implementação e homologação pendentes; observar [estado vigente e autorização](../README.md). Consumir versão exata de @olimpo/ui-vue após validar artefato independente de registry e sua importação pelo HECATE no Nexus autorizado (IMPLANTACAO.md), com lockfile e npm ci; não copiar componentes nem importar a aplicação PHP OLIMPO. Vue 3 Composition API/JS/JSDoc, Reka UI, Bootstrap Grid CSS pré-compilado 5.3.8, Sass próprio e @lucide/vue, ECharts apenas nos dashboards necessários. Tema local --ol-* e Reka Portals, BrandingAsset para URLs; sem CSS/JS por página salvo justificativa. Figma e Storybook não obrigatórios; catálogo /preview/ui somente em desenvolvimento, dados sintéticos, inacessível em produção. Componentes candidatos PageHeader, KpiCard, FieldError, MessageBox, FilterBar, DataTable, Pagination, EmptyState, ConfirmDialog, StatusBadge e ChartContainer somente quando demandados; reutilizar a origem OLIMPO quando compartilháveis. Testar teclado, foco, ARIA, contraste WCAG 2.2 AA, responsividade, estados vazio/loading/erro/sucesso, navegação por perfil, filtros e paginação no servidor. Playwright com capturas e resultados como evidência de regressão; complementar com revisão manual de teclado e ordem de foco, zoom/reflow, legibilidade, nomes acessíveis, mensagens e alternativa textual/tabela dos gráficos. Automação isolada não comprova conformidade integral; registrar achados e correções na evidência da EAP. Preservar QA Composer/Lefthook vigente. A aprovação documental precede qualquer código; critérios pendentes na EAP.

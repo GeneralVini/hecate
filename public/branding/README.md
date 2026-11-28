@@ -113,11 +113,11 @@ Usar o tamanho adequado no `<head>`, atalhos e futuro manifest/PWA.
 
 Background da tela de autenticação. O formulário permanece HTML/Yii3, nunca desenhado na própria imagem. A composição deve preservar área de escape suficiente para usuário, senha e ação de entrada.
 
-O rodapé alvo segue DEC-053 do OLIMPO, HTML acessível, largura integral e três linhas centralizadas: GOVERNANÇA, CONTROLE E RASTREABILIDADE / CTIM - [ANO] (dinâmico) / HECATE — Governança e Controle de Impressão. Sem assinatura lateral. Implementação pendente.
+O rodapé alvo segue a especificação canônica [IDENTIDADE-VISUAL.md](../../docs/IDENTIDADE-VISUAL.md#footerbar) e DEC-053. Implementação pendente.
 
 ### `dashboard-background.jpg`
 
-Priorizar fundo sólido #0D131C; imagem opcional com baixa interferência e contraste validado.
+Priorizar fundo sólido conforme a paleta canônica; imagem opcional com baixa interferência e contraste validado.
 
 ### `hecate-hero.jpg`
 
@@ -152,4 +152,4 @@ Consulte `docs/IDENTIDADE-VISUAL.md` para as regras completas de interface e bra
 
 ## Revisão documental de 28/11/2026
 
-**Revisão documental de 28/11/2026:** direção aprovada pelo proponente para planejamento; implementação, validação técnica e homologação pendentes. O standby geral permanece; não autoriza alteração de código nem retomada operacional. A documentação reconciliada e aprovada é condição anterior à execução. Preservar [símbolo original OLIMPO](https://github.com/GeneralVini/olimpo/blob/feature/olimpo-territorial/public/images/projects/hecate.png) e comparar master antes de derivar logos/favicons. Hero 16:9, login com área protegida, sem logos técnicos e sem texto funcional rasterizado. Headers #E8D28D conforme ÉGIDE; labels brancos peso 700; cards #14283D e shell #0B2F57. Tema e pipeline local preservados. Não publicar nova arte antes de aprovação visual.
+**Planejamento de 28/11/2026:** implementação e homologação pendentes; observar [estado vigente e autorização](../../README.md). Preservar símbolo original OLIMPO com proveniência imutável registrada em [IDENTIDADE-VISUAL.md](../../docs/IDENTIDADE-VISUAL.md#5-assets-oficiais) e comparar master antes de derivar logos/favicons. Hero 16:9, login com área protegida, sem logos técnicos e sem texto funcional rasterizado. Paleta e hierarquia de headers/labels conforme [IDENTIDADE-VISUAL.md](../../docs/IDENTIDADE-VISUAL.md#4-paleta). Tema e pipeline local preservados. Não publicar nova arte antes de aprovação visual.

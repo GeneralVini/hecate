@@ -65,7 +65,7 @@ Motivo: integração direta com sistema de impressão, systemd, dispositivos/red
 
 ## 7. Distribuição via Nexus
 
-Nexus é central/institucional e não deve ser instalado em cada OM.
+Nexus é infraestrutura de distribuição central/institucional no escopo HECATE e não deve ser instalado em cada OM. Não é obrigação do OLIMPO, não substitui CI/CD e permanece fora do runtime.
 
 O Nexus pode hospedar:
 
@@ -361,4 +361,4 @@ Na arquitetura alvo, configurar cron para comando Yii3 Console de sincronizaçã
 
 ## 20. Distribuição da fundação visual — planejamento
 
-**Revisão documental de 28/11/2026:** direção aprovada pelo proponente para planejamento; implementação, validação técnica e homologação pendentes. O standby geral permanece; não autoriza alteração de código nem retomada operacional. A documentação reconciliada e aprovada é condição anterior à execução. Nexus npm candidato para receber @olimpo/ui-vue versionado; verificar configuração, autorização, leitura/publicação segregadas, integridade e rollback antes de adoção. Dependências resolvidas no build (versão fixada, lockfile, npm ci); distribuir CSS/JS compilados localmente no artefato da OM, sem Node/Nexus/GitHub/OLIMPO/CDN no caminho crítico de impressão ou de navegação. Preservar BrandingAsset e resolução Yii, versão anterior recuperável, backup e autonomia por OM. Não implantar registry, criar credenciais, alterar dependências ou executar build nesta revisão.
+**Planejamento de 28/11/2026:** implementação e homologação pendentes; observar [estado vigente e autorização](../README.md). O OLIMPO disponibiliza o artefato @olimpo/ui-vue versionado independente de registry (formato e versão efetivos a confirmar). O responsável HECATE recebe o tarball, verifica commit/tag, versão, conteúdo e integridade (hash), registra origem e autoriza a importação/publicação no Nexus npm do escopo HECATE. O OLIMPO não administra nem depende desse registry. Validar tipo de repositório, TLS, permissões segregadas de leitura/publicação, imutabilidade de versão, instalação e rollback antes de adoção; credenciais fora do Git. Dependências resolvidas no build (versão fixada, lockfile, npm ci); distribuir CSS/JS compilados localmente no artefato da OM, sem Node/Nexus/GitHub/OLIMPO/CDN no caminho crítico de impressão ou de navegação. Preservar BrandingAsset e resolução Yii, versão anterior recuperável, backup e autonomia por OM. Não implantar registry, criar credenciais, alterar dependências ou executar build nesta revisão.

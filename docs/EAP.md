@@ -56,7 +56,7 @@ Os IDs abaixo são os mesmos das seções existentes. Datas e commits de execuç
 
 ## 3.1. HECATE — Produto completo
 
-> **Sequência proposta — revisão documental 28/11/2026:** Revisão documental de 28/11/2026: direção aprovada pelo proponente para planejamento; implementação, validação técnica e homologação pendentes. O standby geral permanece; não autoriza alteração de código nem retomada operacional. A documentação reconciliada e aprovada é condição anterior à execução. Dependências entre pacotes existentes: 3.1.1 aprovação documental → extração/teste/distribuição da fundação OLIMPO (plano macro externo) → 3.1.22 validação do consumo → 3.1.2 branding/tema e 3.1.3 login/shell → 3.1.3 dashboard/fluxos → 3.1.21 testes e evidências. Branding pode ser planejado após aprovação documental, mas ativos só após aceite e autorização. Os checklists históricos e estados do quadro permanecem; nenhum novo item de implementação marcado concluído.
+> **Sequência proposta — revisão documental 28/11/2026:** implementação e homologação pendentes; [standby e autorização](../README.md) preservados. Portão inicial (3.1.1): baseline documental aprovada e autorização expressa. Dependência externa: artefato UI versionado e validado pelo OLIMPO, independente de registry. Somente o item de validação/importação do pacote UI de 3.1.22 precede seu consumo em 3.1.3; não exigir conclusão integral de RPM/OCI ou do pacote 3.1.22 antes do frontend. Branding (3.1.2) pode ser planejado após aprovação documental; ativos só após aceite visual e autorização. Tema e shell/login (3.1.2/3.1.3), dashboard e fluxos (3.1.3), testes/evidências (3.1.21) e empacotamento integral (3.1.22) avançam conforme dependências aplicáveis. Nenhuma entrega iniciada ou encerrada por este registro.
 
 ### 3.1.1. Arquitetura e decisões técnicas
 
@@ -71,7 +71,7 @@ Os IDs abaixo são os mesmos das seções existentes. Datas e commits de execuç
 - [ ] Definir matriz Oracle Linux/PHP/Yii3/PostgreSQL/SavaPage.
 - [ ] Manter decisões em `docs/DECISOES.md`.
 
-**Critério de conclusão:** arquitetura documentada, coerente e sem dependência de mecanismos não homologados.
+**Critério de conclusão:** arquitetura e decisões reconciliadas, revisão cruzada aprovada com referência ao commit documental, limites de responsabilidade definidos e autorização de execução registrada; dependências externas e homologações identificadas, sem assumir disponibilidade.
 
 ### 3.1.2. Identidade visual e experiência do usuário
 
@@ -80,10 +80,10 @@ Os IDs abaixo são os mesmos das seções existentes. Datas e commits de execuç
 - [ ] Aplicar identidade HECATE sem nomenclaturas legadas.
 - [ ] Aplicar logos, símbolo e favicons.
 - [ ] Preservar símbolo canônico OLIMPO, comparar master e gerar logos/favicons apenas após aceite visual; revisar hero 16:9 e background de login, fundo sólido prioritário no dashboard e imagem opcional discreta.
-- [ ] Implementar tema alvo: fundo #0D131C, cards #14283D, shell #0B2F57, headers #E8D28D, labels brancos peso 700 e estados independentes da marca; padronizar tipografia, tabelas, alertas e estados.
-- [ ] Validar WCAG 2.2 AA, teclado, foco, contraste e responsividade com Playwright; manter Figma/Storybook fora do fluxo obrigatório.
+- [ ] Implementar tema alvo e hierarquia de headers, labels e estados conforme a fonte canônica [IDENTIDADE-VISUAL.md](IDENTIDADE-VISUAL.md#4-paleta); padronizar tipografia, tabelas, alertas e estados.
+- [ ] Validar WCAG 2.2 AA, teclado, foco, contraste e responsividade com Playwright e revisão manual de zoom/reflow, legibilidade, mensagens e gráficos; registrar evidências e limitações. Figma/Storybook fora do fluxo obrigatório HECATE.
 
-**Critério de conclusão:** identidade e navegação consistentes nos módulos web.
+**Critério de conclusão:** símbolo rastreável e derivados aprovados, paleta/headers/labels e footbar DEC-053 conferidos, navegação e telas responsivas verificadas, contraste e revisão manual registrados; aceite visual e técnico explícitos, sem confundir homologação institucional.
 
 ### 3.1.3. Base da aplicação web Yii3
 
@@ -105,7 +105,7 @@ Os IDs abaixo são os mesmos das seções existentes. Datas e commits de execuç
 - [ ] Validar login LDAPS e navegação autorizada por domínio, sidebar recolhível, breadcrumb, dashboard com indicadores acionáveis e ECharts, filtros/paginação no servidor; catálogo /preview/ui somente desenvolvimento, componentes evoluídos sob demanda.
 - [ ] Implementar paginação, filtros e pesquisa conforme os módulos crescerem.
 
-**Critério de conclusão:** aplicação web Yii3 executável, autenticada, tipada e pronta para os módulos funcionais.
+**Critério de conclusão:** aplicação Yii3 executável e tipada; login LDAPS, RBAC contextual e acesso direto a rotas testados, shell/footbar e navegação por domínio verificados, dashboard acionável/ECharts com dados autorizados e filtros coerentes, preview restrita ao desenvolvimento e regressão dos fluxos existentes comprovada.
 
 ### 3.1.4. Qualidade, compliance e padrões de código
 
@@ -301,19 +301,19 @@ Permanece aberta a representação de excedente em AVISAR_E_PERMITIR e EXIGIR_AP
 - [ ] Criar testes de integração de banco e serviços críticos.
 - [ ] Testar autorização, cotas, concorrência e release.
 - [ ] Testar falhas de LDAP, Catálogo, SavaPage, CUPS e Agent.
-- [ ] Validar regressão visual/funcional Playwright, WCAG 2.2 AA, teclado, foco, responsividade, estados vazios/erro/loading, navegação RBAC e ausência de dependência central em runtime; capturas e resultados como evidência.
+- [ ] Validar regressão visual/funcional Playwright, WCAG 2.2 AA com revisão manual complementar (teclado, foco, zoom/reflow, contraste, mensagens e alternativa dos gráficos), responsividade, estados vazio/erro/loading, navegação RBAC e ausência de dependência central em runtime; registrar capturas, resultados e limitações.
 
-**Critério de conclusão:** funcionalidades críticas possuem cobertura compatível com o risco.
+**Critério de conclusão:** cenários críticos de autorização, impressão, falhas e concorrência aprovados; QA e regressão UI registrados com commit, resultados e revisão manual de acessibilidade, sem confundir testes técnicos com homologação institucional.
 
 ### 3.1.22. Empacotamento e distribuição
 
 - [ ] Definir artefatos RPM/OCI.
 - [ ] Publicar artefatos homologados no Nexus institucional.
-- [ ] Validar origem, SemVer, integridade e consumo do pacote @olimpo/ui-vue via Nexus npm (distribuição da origem OLIMPO); lockfile, build reproduzível, assets embarcados e rollback local. Não pressupor registry configurado.
+- [ ] Validar o item de distribuição UI: receber artefato @olimpo/ui-vue versionado e independente de registry, verificar origem/commit, SemVer e hash, importar no Nexus autorizado sob responsabilidade HECATE e comprovar instalação por versão exata/lockfile. Não pressupor registry configurado. Este item, não o pacote integral 3.1.22, é pré-requisito do consumo UI.
 - [ ] Definir versão, assinatura e rollback.
 - [ ] Manter Nexus fora do caminho crítico de execução do serviço.
 
-**Critério de conclusão:** instalação reproduzível sem download arbitrário da Internet.
+**Critério de conclusão:** origem, integridade, versões, lockfiles, build, artefatos RPM/OCI aplicáveis, instalação e rollback comprovados, assets locais e operação sem consulta ao OLIMPO/Nexus em runtime, sem download arbitrário da Internet.
 
 ### 3.1.23. Implantação piloto
 
