@@ -19,7 +19,6 @@ Oracle Linux
   +-- hecate-agent nativo/systemd
   +-- Podman
       +-- HECATE Web
-      +-- Keycloak
 ```
 
 Alta disponibilidade não é requisito inicial. O foco é instalação padronizada, backup/restore e reconstrução rápida.
@@ -41,7 +40,6 @@ Pode haver uma única instância por VM, com databases separados:
 ```text
 hecate
 savapage
-keycloak
 ```
 
 Cada database deve possuir owner e credencial próprios.
@@ -50,8 +48,7 @@ Cada database deve possuir owner e credencial próprios.
 
 Componentes definidos para Podman no modelo inicial:
 
-- HECATE Web;
-- Keycloak.
+- HECATE Web.
 
 O uso de Podman deve simplificar atualização e distribuição sem colocar CUPS/SavaPage no mesmo ciclo de containerização do frontend.
 
@@ -155,7 +152,7 @@ Dados institucionais sincronizados do Catálogo MB, como identificação da OM e
 4. Executar `hecate-setup`.
 5. Informar e validar o domínio Samba AD da OM.
 6. Validar PostgreSQL.
-7. Validar Keycloak.
+7. Validar autenticação direta, sessões PHP e RBAC.
 8. Validar LDAP/LDAPS.
 9. Configurar acesso direto ao Catálogo MB e confirmar a OM identificada.
 10. Obter o snapshot institucional inicial da OM.
@@ -207,7 +204,6 @@ A configuração cliente deve ser validada em POC antes de documentação defini
 Backup mínimo:
 
 - database HECATE;
-- database Keycloak;
 - database SavaPage;
 - configuração CUPS;
 - configuração SavaPage;
@@ -360,3 +356,5 @@ O usuário PostgreSQL empregado no reset precisa ter permissão para criar/remov
 Dashboards da edição demo devem consumir as mesmas queries/read models que a instalação real. Não criar tabelas exclusivas de demonstração ou números hardcoded para simular jobs, usuários, militares, telemetria ou custos ainda não modelados no domínio.
 
 Quando o schema funcional correspondente existir, os seeds demo devem ser ampliados para cobrir histórico determinístico de 12 meses e filtros de hoje, 7 dias, 30 dias, 3, 6, 9 e 12 meses.
+
+Na arquitetura alvo, configurar cron para comando Yii3 Console de sincronização LDAP, com bloqueio de concorrência e registro de falhas. Proteger diretório de sessões PHP e seu volume quando containerizado. Distribuir assets Vue 3, Reka UI e ECharts compilados, sem CDN ou serviço Node.js em produção. Retirar Keycloak definitivamente somente após homologação; Redis e MariaDB não integram a stack.
