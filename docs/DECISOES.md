@@ -16,7 +16,7 @@ Este documento consolida as decisões já fechadas para o HECATE e substitui a n
 
 **Motivo:** DI, padrões PSR, middleware, modularidade, testabilidade e integração com o ecossistema PHP moderno.
 
-**Consequência:** Yii3 é ferramenta da aplicação, não o modelo arquitetural do domínio. A tecnologia do frontend permanece aberta; views nativas podem ser usadas quando adequadas, mas um frontend separado por API também é compatível com a arquitetura.
+**Consequência:** Yii3 é ferramenta da aplicação, não o modelo arquitetural do domínio. Vue 3, Reka UI e Apache ECharts são a stack selecionada; views Yii3 podem coexistir, sem impor SPA.
 
 ## 3. Monólito modular e arquitetura evolutiva
 
@@ -60,13 +60,15 @@ Este documento consolida as decisões já fechadas para o HECATE e substitui a n
 
 **Motivo:** perfis institucionais não representam sozinhos regras de escopo organizacional, alçada, estado do recurso e segregação de funções.
 
-**Consequência:** Keycloak pode fornecer identidade e roles, enquanto o HECATE controla permissões específicas do domínio.
+**Consequência:** Yii3 RBAC controla perfis e permissões, complementado por políticas contextuais e vínculos vigentes.
 
 ## 8. Responsabilidades dos componentes
 
+GLPI e MariaDB não integram o HECATE: preservar um único SGBD (PostgreSQL). ÉGIDE é referência funcional e OLIMPO referência tecnológica e visual, sem dependência de execução.
+
 - **Samba AD:** identidade institucional, somente leitura.
 - **Catálogo MB:** fonte autoritativa dos dados institucionais e organizacionais utilizados pelo HECATE.
-- **Keycloak:** SSO/OIDC e base para autenticação reforçada futura.
+- **Identidade web:** autenticação direta Samba AD via LDAPS, sessões nativas PHP e MFA opcional. Keycloak fica fora da arquitetura alvo; sua retirada definitiva depende de homologação.
 - **HECATE da OM:** governança, políticas, cotas, contratos, aprovações, auditoria e operação; consome os dados necessários do Catálogo MB.
 - **SavaPage:** retenção, contabilização e aplicação das regras de impressão.
 - **CUPS:** filas físicas e transporte até o equipamento.
@@ -77,7 +79,11 @@ Este documento consolida as decisões já fechadas para o HECATE e substitui a n
 ## 9. Identidade e organização
 
 - integração com o domínio é somente leitura;
-- preferir LDAPS;
+- exigir LDAPS com validação de certificado;
+- sincronizar usuários, grupos e vínculos por cron e Yii3 Console; avaliar LdapRecord Core encapsulado em adapter específico;
+- verificar conta ativa e permissões vigentes a cada requisição autenticada, sem armazenar privilégios na sessão;
+- MFA opcional com biblioteca consolidada; sessões em arquivos PHP, sem Redis ou JWT;
+- mapear grupos LDAP a perfis explicitamente e auditar alterações; preservar dados em falhas de sincronização e limitar a validade de dados desatualizados;
 - usar contas técnicas de privilégio mínimo;
 - o Samba AD permanece fonte de identidade/autenticação da OM;
 - o Catálogo MB é a fonte autoritativa de OM, código, indicativo, dados empresariais, estrutura organizacional e vínculos institucionais que forem efetivamente necessários ao HECATE;
@@ -139,7 +145,7 @@ O agente é um componente separado da aplicação web e concentra operações lo
 
 - padrão inicial: uma VM dedicada por OM;
 - CUPS, SavaPage, PostgreSQL e `hecate-agent` nativos no host;
-- HECATE Web e Keycloak em Podman;
+- HECATE Web em Podman;
 - uma instância PostgreSQL pode atender a OM, com databases e owners separados;
 - distribuição institucional via Nexus;
 - objetivo operacional: `dnf install hecate` seguido de `hecate-setup`.
@@ -189,7 +195,7 @@ Decisões aceitas em chat devem ser incorporadas à fonte canônica corresponden
 
 **Motivo:** projeções de governança e contratos exigem agregações eficientes e isolamento de dados, enquanto operações de negócio exigem invariantes, persistência e auditoria confiáveis.
 
-**Consequência:** não exigir entidades/ActiveRecord/repository para apresentação adotando CQRS simplificado quando pertinente, sem exigir buses ou bancos separados. A direção API-first preserva as views atuais e a escolha aberta de frontend. Fluxos em [ARQUITETURA.md](ARQUITETURA.md#61-caminhos-de-escrita-e-leitura); perfis e escopos em [SEGURANCA.md](SEGURANCA.md#6-autorização).
+**Consequência:** não exigir entidades/ActiveRecord/repository para apresentação adotando CQRS simplificado quando pertinente, sem exigir buses ou bancos separados. A direção API-first preserva as views atuais e a stack Vue 3, Reka UI e Apache ECharts. Fluxos em [ARQUITETURA.md](ARQUITETURA.md#61-caminhos-de-escrita-e-leitura); perfis e escopos em [SEGURANCA.md](SEGURANCA.md#6-autorização).
 
 ## 21. Instalação independente por OM
 
