@@ -15,7 +15,7 @@ A segurança do HECATE deve garantir que o serviço de impressão seja autentica
 
 ## 3. Samba AD / LDAP
 
-Preferir LDAPS com validação de certificado.
+Exigir LDAPS com validação de certificado.
 
 O HECATE e componentes associados não devem:
 
@@ -29,13 +29,13 @@ O HECATE e componentes associados não devem:
 
 ## 4. Autenticação web
 
-Keycloak é o componente de SSO/OIDC.
+A arquitetura alvo utiliza autenticação direta Samba AD via LDAPS; retirada definitiva do Keycloak condicionada à homologação. Rejeitar senha vazia, escapar filtros LDAP, limitar tentativas e evitar enumeração de usuários.
 
 Objetivos:
 
 - não armazenar senha do domínio no HECATE;
-- permitir política de sessão centralizada;
-- suportar MFA futuramente;
+- utilizar Yii3 Session com arquivos PHP protegidos, cookies Secure, HttpOnly e SameSite, regeneração de ID, expiração e logout;
+- oferecer MFA opcional com biblioteca consolidada, proteção de segredos e recuperação segura;
 - permitir federação com múltiplas fontes quando necessário.
 
 ## 5. PIN de liberação
@@ -105,7 +105,6 @@ Usar databases separados:
 ```text
 hecate
 savapage
-keycloak
 ```
 
 Cada database deve possuir owner/credencial própria.
@@ -167,7 +166,7 @@ Credenciais e communities devem ser protegidas como segredo operacional.
 Segredos incluem:
 
 - senhas LDAP;
-- client secrets OIDC;
+- segredos MFA, quando habilitado;
 - credenciais PostgreSQL;
 - communities SNMP;
 - credenciais SNMPv3;
@@ -387,3 +386,5 @@ PHPUnit / testes de integração
         +
 OWASP ZAP em ambiente autorizado
 ```
+
+A sincronização por cron deve impedir execuções concorrentes, registrar última execução bem-sucedida e não interpretar falha parcial como exclusão. Verificar conta ativa e permissões atuais via Yii3 RBAC e escopo a cada requisição autenticada. Definir limite de desatualização e negar operações críticas quando excedido. Não armazenar privilégios na sessão.
