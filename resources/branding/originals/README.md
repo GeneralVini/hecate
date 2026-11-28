@@ -45,3 +45,7 @@ Depois gere os derivados de produção:
 ```bash
 make branding-optimize
 ```
+
+## Revisão visual planejada — 28/11/2026
+
+**Revisão documental de 28/11/2026:** direção aprovada pelo proponente para planejamento; implementação, validação técnica e homologação pendentes. O standby geral permanece; não autoriza alteração de código nem retomada operacional. A documentação reconciliada e aprovada é condição anterior à execução. Preservar masters e comparar o símbolo existente com o [PNG canônico no OLIMPO](https://github.com/GeneralVini/olimpo/blob/feature/olimpo-territorial/public/images/projects/hecate.png); não ampliar artificialmente nem redesenhar o original. Conferir master de maior resolução e correspondência visual antes de derivar logo horizontal/vertical, símbolo e favicons. Preservar avatar, personagem original e pipeline não destrutivo. Hero 16:9 e fundos login/dashboard serão propostos separadamente, sem logos técnicos nas artes institucionais, com fundo administrativo sólido prioritário. Não substituir ativos antes de aceite visual e autorização. Referência: docs/IDENTIDADE-VISUAL.md.

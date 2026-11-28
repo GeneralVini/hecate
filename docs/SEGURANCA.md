@@ -388,3 +388,7 @@ OWASP ZAP em ambiente autorizado
 ```
 
 A sincronização por cron deve impedir execuções concorrentes, registrar última execução bem-sucedida e não interpretar falha parcial como exclusão. Verificar conta ativa e permissões atuais via Yii3 RBAC e escopo a cada requisição autenticada. Definir limite de desatualização e negar operações críticas quando excedido. Não armazenar privilégios na sessão.
+
+## 20. Segurança da distribuição e UI compartilhada — proposta
+
+**Revisão documental de 28/11/2026:** direção aprovada pelo proponente para planejamento; implementação, validação técnica e homologação pendentes. O standby geral permanece; não autoriza alteração de código nem retomada operacional. A documentação reconciliada e aprovada é condição anterior à execução. Antes de consumir @olimpo/ui-vue, validar origem/commit, SemVer, integridade do tarball, lockfile, auditoria de dependências, acesso TLS e permissões Nexus de leitura/publicação; impedir sobrescrita de release e manter rollback. Segredos/URLs operacionais restritas fora do Git; sem CDN e dependência central em runtime. Navegação e dashboard só recebem dados já autorizados pelo Yii3 (RBAC contextual e OM); ocultar elementos não concede/revoga acesso. Manter CSRF, escaping, SQL parametrizado, sessões PHP, LDAPS, MFA opcional, logs sem senhas e proteção contra injeções. Catálogo /preview/ui apenas desenvolvimento com dados sintéticos e bloqueio em produção. Testar acesso indevido direto e estados de erro sem expor dados, além de acessibilidade e foco.

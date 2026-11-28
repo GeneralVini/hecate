@@ -54,7 +54,7 @@ A personagem adotada em `avatar.png` é a referência canônica para novas compo
 
 A lua deve aparecer somente como **lua tríplice associada à Hécate**. Evitar uma segunda lua física no céu, pois ela cria redundância visual e divide a hierarquia da composição.
 
-Os logos dos componentes técnicos devem permanecer reconhecíveis e, quando utilizados, preferencialmente em suas versões oficiais. Não há necessidade de reduzir sua presença visual; a distinção entre governança e implementação deve ocorrer pela composição e pela hierarquia da informação.
+Na direção visual alvo, não inserir logos de componentes técnicos nas artes institucionais (hero, login e dashboard). Identidade, Controle e Dados são metáforas; diagramas técnicos separados podem usar marcas oficiais quando apropriado. Os assets atuais permanecem até aceite visual e autorização.
 
 Evitar:
 
@@ -70,15 +70,26 @@ Evitar:
 
 ## 4. Paleta
 
-Direção visual principal:
+**Revisão documental de 28/11/2026:** direção aprovada pelo proponente para planejamento; implementação, validação técnica e homologação pendentes. O standby geral permanece; não autoriza alteração de código nem retomada operacional. A documentação reconciliada e aprovada é condição anterior à execução.
 
-- azul-marinho profundo como base;
-- azul institucional para superfícies secundárias;
-- dourado para identidade, hierarquia, bordas e chamadas importantes;
-- branco e cinzas azulados para legibilidade;
-- fundos translúcidos escuros para cards e painéis.
+A paleta alvo preserva a identidade azul-marinho/dourado com fundo neutro para uso prolongado. ÉGIDE é referência cromática, não dependência tecnológica. O dourado de seção é o efetivo `--egide-theme-section-heading` escuro ([paleta ÉGIDE](https://github.com/GeneralVini/egide/blob/main/resources/palettes/egide.scss)); não usar #D9AE5D como referência dos headers.
 
-O dourado é uma cor de destaque. Deve ser usado em títulos, estados selecionados, ícones, divisores e elementos institucionais, evitando grandes blocos de texto corrido.
+| Papel | Cor alvo |
+| --- | --- |
+| Fundo principal | `#0D131C` |
+| Cards e painéis | `#14283D` |
+| Topbar, menubar e footbar | `#0B2F57` |
+| Campos e superfícies secundárias | `#193652` |
+| Seleção ativa | `#164A7B` |
+| Headers e títulos de seção | `#E8D28D` |
+| Destaques institucionais e foco | `#C9A64B` |
+| Labels | `#FFFFFF`, peso 700 |
+| Valores e texto operacional | `#FFFFFF`, peso normal |
+| Textos auxiliares/placeholders | `#B7C9D8` |
+| Divisórias decorativas | `#465D74` |
+| Bordas funcionais de campos | `#7893AC` |
+
+Estados independentes da marca: sucesso #54D195, alerta #F0C96A, erro #FF8B98, informação/links #81CFFF. Cor acompanhada de texto/ícone; contraste WCAG 2.2 AA a validar em todos os estados reais, inclusive foco, hover, desabilitado, portais e fundos com arte. Botão primário candidato em ouro institucional com texto escuro, sujeito a teste. O pacote OLIMPO fornece contratos semânticos --ol-*; a paleta fica exclusivamente no tema HECATE, incluindo Reka Portals.
 
 ## 5. Assets oficiais
 
@@ -89,7 +100,9 @@ resources/branding/originals/  -> fontes preservadas, fora da árvore pública
 public/branding/               -> arquivos otimizados servidos pelo navegador
 ```
 
-Assets publicados:
+Assets publicados (inventário atual; nenhuma substituição nesta revisão):
+
+Referência canônica do símbolo: [OLIMPO — public/images/projects/hecate.png na branch feature/olimpo-territorial](https://github.com/GeneralVini/olimpo/blob/feature/olimpo-territorial/public/images/projects/hecate.png). Comparar com o master HECATE antes de gerar logos/favicons; preservar imagem original, sem redesenho ou ampliação artificial. Preservar avatar até revisão específica.
 
 - `logo-horizontal.png`
 - `logo-vertical.png`
@@ -206,19 +219,15 @@ CTIM - YYYY                                      CC(EN) HONORATO
 
 ### Background do dashboard
 
-Deve sustentar a ambientação sem competir com o conteúdo operacional. Preferir derivação escurecida e menos contrastada da composição institucional, em vez de uma narrativa visual independente. Usar overlay escuro, painéis translúcidos e contraste alto nas informações. A URL do background deve ser resolvida por `BrandingAsset` e injetada no CSS por custom property.
+Fundo sólido #0D131C prioritário para trabalho operacional prolongado; background pictórico opcional, discreto e de baixo contraste, sem interferir em dados. Resolver URL via BrandingAsset, não incorporar texto funcional. 
 
 ### Hero HECATE
 
-É a referência institucional principal para apresentar o conceito completo: Hécate, dois lobos guardiões subordinados à composição, camada de governança, três portais, componentes técnicos e cenário do Rio de Janeiro.
-
-A composição deve manter Hécate e os portais como focos principais. Os lobos não devem sobrepujar os portais. A lua tríplice de Hécate é o único elemento lunar da cena. Evitar texto rasterizado excessivo; textos funcionais devem permanecer em HTML/documentação sempre que possível.
-
-Uso recomendado em README, apresentações, documentação visual e onboarding. Não usar como fundo permanente de tabelas ou telas densas.
+Arte institucional 16:9 para README, apresentações e onboarding; Hécate, portais e guardiões subordinados, lua tríplice única, cenário institucional e área segura de composição. Sem logos técnicos, excesso de textos rasterizados ou referência intencional a pessoa real. Não usar como fundo permanente de tabelas. Novas artes e derivados somente após aprovação visual; masters e pipeline preservados.
 
 ## 7. Layout da aplicação
 
-O HECATE usa padrão de **admin dashboard**, com linguagem visual escura, institucional e orientada à governança.
+O HECATE propõe o **AdminShell compartilhado do OLIMPO** (DEC-051/053/064), com topbar, menubar, main e footbar; identidade própria e autorização no backend. O pacote @olimpo/ui-vue e sua distribuição Nexus estão pendentes de implementação e validação. A sidebar recolhível mantém símbolo e navegação agrupada por domínio, com estado selecionado, teclado e aria-current.
 
 Estrutura de referência:
 
@@ -233,7 +242,7 @@ Estrutura de referência:
 |               | Conteúdo operacional                       |
 |               |                                             |
 +---------------+---------------------------------------------+
-| CTIM - YYYY | ✦ slogan institucional | CC(EN) HONORATO   |
+|          Footbar DEC-053 — três linhas centrais            |
 +-------------------------------------------------------------+
 ```
 
@@ -284,11 +293,15 @@ Deve priorizar contexto operacional e institucional:
 
 ### Footerbar
 
-A assinatura visual adotada é:
+Estrutura compartilhada do OLIMPO, DEC-053: três linhas centralizadas na largura total abaixo de menu e conteúdo, também no login:
 
-- `CTIM - YYYY` à esquerda ou no eixo institucional definido pelo layout;
-- estrela dourada e slogan da plataforma em destaque central;
-- `CC(EN) HONORATO` de forma singela e discreta à direita.
+```text
+GOVERNANÇA, CONTROLE E RASTREABILIDADE
+CTIM - [ANO]
+HECATE — Governança e Controle de Impressão
+```
+
+Ano corrente na renderização, nunca fixo. HTML acessível e responsivo; primeira e terceira linhas douradas, segunda branca. Sem assinatura lateral de autoria, estrela obrigatória, slogan repetido na topbar ou texto incorporado a imagem. CTIM identifica o proponente/piloto, não homologação. Implementação do componente compartilhado pendente.
 
 ## 8. Dashboard
 
@@ -317,7 +330,7 @@ Blocos operacionais desejados:
 - consumo contratual;
 - alertas.
 
-A hierarquia visual deve deixar evidente primeiro o que exige decisão ou ação do operador.
+A hierarquia visual deve deixar evidente primeiro o que exige decisão ou ação do operador. Indicadores acionáveis levam à listagem autorizada com filtros aplicados: impressoras indisponíveis, jobs pendentes, cotas próximas do limite, alertas e diagnóstico. Exibir período, unidade, última atualização e estados vazio/erro/carregamento; ECharts local, legenda e alternativa textual/tabela, sem depender só de cor. Não inventar dados em falha de integração.
 
 ## 9. Tela de login
 
@@ -330,11 +343,13 @@ O formulário utiliza Yii3 e autenticação direta LDAPS; o HECATE não armazena
 - fontes de sistema legíveis para interface;
 - serifada apenas em títulos institucionais quando adequada;
 - headings fortes sem excesso de caixa alta;
-- cards translúcidos escuros e compactos;
+- cards sólidos #14283D, compactos; headers dourados #E8D28D (páginas 24–28 px, seções 18–20 px), labels brancos peso 700 (14 px), valores regulares; controles em torno de 40 px; bordas moderadas e foco visível;
 - tabelas para dados densos;
 - badges para status;
 - bordas e realces dourados discretos;
 - animações somente quando ajudarem a indicar estado.
+
+Navegação por domínio, breadcrumb em páginas internas, filtros persistidos ao voltar à listagem, paginação e ordenação no servidor, validação junto ao campo, feedback de estado e confirmações Reka UI. Priorizar desktop e adaptar a tablet/celular; WCAG 2.2 AA, zoom, teclado, foco e responsividade a validar por Playwright. Catálogo /preview/ui apenas desenvolvimento, dados sintéticos. Componentes compartilhados evoluem sob demanda; Figma e Storybook fora do fluxo obrigatório.
 
 ## 11. Status e semântica visual
 

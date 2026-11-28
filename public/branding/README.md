@@ -22,11 +22,11 @@ Os masters de maior qualidade devem ser preservados em `resources/branding/origi
 
 ## Conceito vigente
 
-A identidade visual atual não apresenta o HECATE como inventário de ferramentas. A leitura deve evidenciar primeiro a **camada de governança**, composta por políticas, papéis, cotas, aprovações, auditoria e indicadores. Os componentes técnicos permanecem visualmente reconhecíveis como mecanismos de implementação.
+A identidade visual atual não apresenta o HECATE como inventário de ferramentas. A leitura deve evidenciar primeiro a **camada de governança**, composta por políticas, papéis, cotas, aprovações, auditoria e indicadores. Os ativos publicados são históricos até revisão autorizada. Na direção alvo, logos técnicos ficam fora das artes institucionais, reservados a diagramas técnicos quando apropriado.
 
 Os três portais representam os domínios:
 
-- **Identidade** — Keycloak e Samba AD;
+- **Identidade** — Samba AD/LDAPS (Keycloak fora da arquitetura alvo; arte existente ainda não substituída);
 - **Controle** — SavaPage e CUPS;
 - **Dados** — PostgreSQL e Podman.
 
@@ -113,16 +113,11 @@ Usar o tamanho adequado no `<head>`, atalhos e futuro manifest/PWA.
 
 Background da tela de autenticação. O formulário permanece HTML/Yii3, nunca desenhado na própria imagem. A composição deve preservar área de escape suficiente para usuário, senha e ação de entrada.
 
-O rodapé institucional é renderizado em HTML/CSS para manter legibilidade e adaptação responsiva:
-
-- estrela dourada;
-- `PLATAFORMA INSTITUCIONAL DE GOVERNANÇA E CONTROLE DE IMPRESSÃO`;
-- `CTIM - YYYY`;
-- `CC(EN) HONORATO` discreto à direita.
+O rodapé alvo segue DEC-053 do OLIMPO, HTML acessível, largura integral e três linhas centralizadas: GOVERNANÇA, CONTROLE E RASTREABILIDADE / CTIM - [ANO] (dinâmico) / HECATE — Governança e Controle de Impressão. Sem assinatura lateral. Implementação pendente.
 
 ### `dashboard-background.jpg`
 
-Aplicar com overlay escuro e baixa interferência visual. O background deve sustentar a identidade sem prejudicar cards, tabelas, alertas ou métricas.
+Priorizar fundo sólido #0D131C; imagem opcional com baixa interferência e contraste validado.
 
 ### `hecate-hero.jpg`
 
@@ -154,3 +149,7 @@ Evitar:
 - URLs de branding hardcoded em PHP, CSS ou JavaScript.
 
 Consulte `docs/IDENTIDADE-VISUAL.md` para as regras completas de interface e branding.
+
+## Revisão documental de 28/11/2026
+
+**Revisão documental de 28/11/2026:** direção aprovada pelo proponente para planejamento; implementação, validação técnica e homologação pendentes. O standby geral permanece; não autoriza alteração de código nem retomada operacional. A documentação reconciliada e aprovada é condição anterior à execução. Preservar [símbolo original OLIMPO](https://github.com/GeneralVini/olimpo/blob/feature/olimpo-territorial/public/images/projects/hecate.png) e comparar master antes de derivar logos/favicons. Hero 16:9, login com área protegida, sem logos técnicos e sem texto funcional rasterizado. Headers #E8D28D conforme ÉGIDE; labels brancos peso 700; cards #14283D e shell #0B2F57. Tema e pipeline local preservados. Não publicar nova arte antes de aprovação visual.

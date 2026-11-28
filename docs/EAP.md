@@ -56,9 +56,12 @@ Os IDs abaixo são os mesmos das seções existentes. Datas e commits de execuç
 
 ## 3.1. HECATE — Produto completo
 
+> **Sequência proposta — revisão documental 28/11/2026:** Revisão documental de 28/11/2026: direção aprovada pelo proponente para planejamento; implementação, validação técnica e homologação pendentes. O standby geral permanece; não autoriza alteração de código nem retomada operacional. A documentação reconciliada e aprovada é condição anterior à execução. Dependências entre pacotes existentes: 3.1.1 aprovação documental → extração/teste/distribuição da fundação OLIMPO (plano macro externo) → 3.1.22 validação do consumo → 3.1.2 branding/tema e 3.1.3 login/shell → 3.1.3 dashboard/fluxos → 3.1.21 testes e evidências. Branding pode ser planejado após aprovação documental, mas ativos só após aceite e autorização. Os checklists históricos e estados do quadro permanecem; nenhum novo item de implementação marcado concluído.
+
 ### 3.1.1. Arquitetura e decisões técnicas
 
 - [ ] Validar a evolução incremental e simplificações justificadas conforme DECISOES.md, preservando PostgreSQL e os controles existentes.
+- [ ] Aprovar baseline documental reconciliada OLIMPO/HECATE antes de qualquer alteração de código, assets ou dependências; autorização expressa de execução mantém-se necessária.
 
 - [ ] Consolidar arquitetura lógica e física.
 - [ ] Consolidar responsabilidades de HECATE, SavaPage, CUPS, PostgreSQL, Samba AD, Catálogo MB, Podman, Nexus e `hecate-agent`.
@@ -76,9 +79,9 @@ Os IDs abaixo são os mesmos das seções existentes. Datas e commits de execuç
 
 - [ ] Aplicar identidade HECATE sem nomenclaturas legadas.
 - [ ] Aplicar logos, símbolo e favicons.
-- [ ] Aplicar background de login e dashboard.
-- [ ] Padronizar paleta, tipografia, cards, tabelas, alertas e estados.
-- [ ] Garantir responsividade e contraste adequados.
+- [ ] Preservar símbolo canônico OLIMPO, comparar master e gerar logos/favicons apenas após aceite visual; revisar hero 16:9 e background de login, fundo sólido prioritário no dashboard e imagem opcional discreta.
+- [ ] Implementar tema alvo: fundo #0D131C, cards #14283D, shell #0B2F57, headers #E8D28D, labels brancos peso 700 e estados independentes da marca; padronizar tipografia, tabelas, alertas e estados.
+- [ ] Validar WCAG 2.2 AA, teclado, foco, contraste e responsividade com Playwright; manter Figma/Storybook fora do fluxo obrigatório.
 
 **Critério de conclusão:** identidade e navegação consistentes nos módulos web.
 
@@ -98,7 +101,8 @@ Os IDs abaixo são os mesmos das seções existentes. Datas e commits de execuç
 - [x] Manter CSRF ativo nas operações web mutáveis.
 - [ ] Implementar autenticação direta Samba AD via LDAPS.
 - [ ] Implementar Yii3 RBAC e autorização contextual.
-- [ ] Consolidar componentes visuais reutilizáveis em `src/Web/Shared` e assets compartilhados.
+- [ ] Após aprovação documental e release OLIMPO validada, consumir @olimpo/ui-vue em versão fixada; AdminShell, footbar DEC-053, Vue/Reka DEC-064; manter integração Yii3 em `src/Web/Shared`, sem duplicar componentes.
+- [ ] Validar login LDAPS e navegação autorizada por domínio, sidebar recolhível, breadcrumb, dashboard com indicadores acionáveis e ECharts, filtros/paginação no servidor; catálogo /preview/ui somente desenvolvimento, componentes evoluídos sob demanda.
 - [ ] Implementar paginação, filtros e pesquisa conforme os módulos crescerem.
 
 **Critério de conclusão:** aplicação web Yii3 executável, autenticada, tipada e pronta para os módulos funcionais.
@@ -297,6 +301,7 @@ Permanece aberta a representação de excedente em AVISAR_E_PERMITIR e EXIGIR_AP
 - [ ] Criar testes de integração de banco e serviços críticos.
 - [ ] Testar autorização, cotas, concorrência e release.
 - [ ] Testar falhas de LDAP, Catálogo, SavaPage, CUPS e Agent.
+- [ ] Validar regressão visual/funcional Playwright, WCAG 2.2 AA, teclado, foco, responsividade, estados vazios/erro/loading, navegação RBAC e ausência de dependência central em runtime; capturas e resultados como evidência.
 
 **Critério de conclusão:** funcionalidades críticas possuem cobertura compatível com o risco.
 
@@ -304,6 +309,7 @@ Permanece aberta a representação de excedente em AVISAR_E_PERMITIR e EXIGIR_AP
 
 - [ ] Definir artefatos RPM/OCI.
 - [ ] Publicar artefatos homologados no Nexus institucional.
+- [ ] Validar origem, SemVer, integridade e consumo do pacote @olimpo/ui-vue via Nexus npm (distribuição da origem OLIMPO); lockfile, build reproduzível, assets embarcados e rollback local. Não pressupor registry configurado.
 - [ ] Definir versão, assinatura e rollback.
 - [ ] Manter Nexus fora do caminho crítico de execução do serviço.
 

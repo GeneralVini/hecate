@@ -258,3 +258,9 @@ Decisões aceitas em chat devem ser incorporadas à fonte canônica corresponden
 - não criar variável específica por arquivo nem helper paralelo quando o `AssetManager` já atende ao caso;
 - novos assets de branding devem aderir ao mesmo contrato;
 - PHPDoc, JSDoc e CSSDoc devem documentar contratos, invariantes e integração entre camadas quando houver informação não expressa pela assinatura ou pelo próprio código, evitando comentários redundantes.
+
+## 25. Fundação visual compartilhada e revisão UI/UX
+
+**Revisão documental de 28/11/2026:** direção aprovada pelo proponente para planejamento; implementação, validação técnica e homologação pendentes. O standby geral permanece; não autoriza alteração de código nem retomada operacional. A documentação reconciliada e aprovada é condição anterior à execução.
+
+**Decisão de direção:** manter Yii3 próprio e arquitetura vigente; consumir após validação o pacote npm versionado @olimpo/ui-vue mantido no OLIMPO, sem copiar componentes nem acoplar a aplicação central. DEC-051/053/064 orientam compartilhamento, footbar e frontend. Nexus candidato para distribuição em build, pacote imutável, lockfile, sem runtime central. Figma encerrado como experimento, Storybook opcional; código é fonte de verdade, prévia de desenvolvimento e Playwright apoiam validação. Tema HECATE próprio conforme IDENTIDADE-VISUAL.md; ÉGIDE referência visual (não GLPI/Twig), símbolo canônico preservado. AdminShell, navegação recolhível por domínio, footbar central de três linhas, indicadores acionáveis, filtros no servidor e componentes evoluídos só por necessidade real. WCAG 2.2 AA e responsividade como objetivos verificáveis. Não modificar PostgreSQL, LDAP, RBAC, sessões PHP, MFA opcional nem autonomia das OM. Dependência de pacote em build não é dependência de execução; preservar standby e homologações pendentes. Sequência e aceite na EAP existente.
