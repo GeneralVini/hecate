@@ -53,6 +53,8 @@ O PIN é um segundo gesto de autorização do job, não prova presença física 
 
 ## 6. Autorização
 
+**Referência normativa — [PEB-RN-16](https://github.com/GeneralVini/peba/blob/main/docs/requisitos-engenharia.md#peb-rn-16--proteção-contra-manipulação-de-requisições-e-escalada-de-privilégios--04122026):** o fluxo de autorização e resolução de escopo descrito nesta seção é preservado; para futuras alterações autorizadas, impedir ampliação de privilégios por manipulação de GET/POST/JSON, identificadores de jobs, impressoras, usuários, contratos ou demais objetos protegidos, inclusive listagens, downloads e tarefas assíncronas quando aplicáveis. A premissa não implica uso do serviço PEBA nem mudança do modelo local por OM. Reconhecimento exclusivamente documental; standby mantido, sem auditoria, implementação ou testes.
+
 Para liberação de impressão, a decisão de acesso considera:
 
 - usuário autenticado;
